@@ -1,0 +1,38 @@
+1. 慢  x = x + 1
+   快  x += 1
+
+2. stack queue訪問頭尾都要確定!empty();
+
+3. Linked list會遇到pointer, 任何 ListNode *ans 宣告的時候都要記得 ListNode *ans = nullptr; 要不然訪問 ans -> 都會崩潰！！！！！
+
+4. Merge two sorted list 最賤的是一開始就要先設想一個list為空的話直接先回傳另一個list的情況
+
+5. palindrome :: 上海自來水來自海上/madam  正著念倒著唸都一樣的句子啦
+
+6. C++內建函式 std::max 
+
+7. Binary Search的重點是要檢查 if (left > right) return;
+
+8. TreeNode*& 跟 TreeNode*，在root還沒有真的指向一個空間的時候有差！
+
+9. 溢出問題 long long x = (long long)i * i;
+
+10. Binary Serach最後的答案是left?別的? 要檢查。
+
+11.排序（sort） 需要 O(n log n)
+   二分搜尋（binary search） 需要 O(log n)
+   如果array已經排序好，不要再sort!
+
+12.「✨大新聞✨」vector的push_back()是一個動態增長的功能，在知道陣列大小的情況要盡量避免使用。如果你一個函式會擴展好幾次vector，那會超～級～慢～
+
+13. string本身就可以排序了！
+
+14. lambda 表達式
+
+15. 三個數的最大乘積只會有兩種可能性：(1) 最大乘積 = 最大的三個正數相乘 (2) 最大乘積 = 最小的兩個數 × 最大的一個數
+
+16. ✅ unordered_map 的用途：
+       和 unordered_set 一樣是 哈希表結構，查找、插入、刪除的 平均時間複雜度都是 O(1)。
+       不同的是：
+       unordered_set：只關心「有沒有這個值」。
+       unordered_map：可以「記住某個值對應的資料」，例如你現在記住的是 nums[i] 最後一次出現的位置。
