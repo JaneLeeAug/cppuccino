@@ -2,11 +2,16 @@
 #include <vector>
 #include <algorithm>
 #include <unordered_set>
+#include <unordered_map>
+#include <map>
 #include <set>
 #include <deque>
-//include <bits/stdc++.h>
 using namespace std;
+// 🔴🟡🟢
 int main(){
+    /* ==================================================================
+    sort 的比較函式不能用 >= / <=
+    ================================================================== */
     /* ==================================================================
     
     不要自己加 using namespace std;。面試官給的檔案沒寫，代表他們要嘛是刻意遵守規範，要嘛只是習慣，你擅自加反而顯得不尊重現有 codebase 的風格。
@@ -60,7 +65,6 @@ int main(){
     時間複雜度是？為什麼？
     ＊ 前面切割的部分時間複雜度是多少 ＊
     ＊ 合併的部分時間複雜度是多少 ＊
-    
 
     ================================================================== */
 
@@ -375,7 +379,7 @@ int main(){
     cin >> n;
 
     const int x = n;      // const：初始化後不可修改，允許在執行期間才確定初始值。
-    constexpr int y = n;  // constexpr：初始化後不可修改，且必須在編譯期間就能確定值。
+    constexpr int y = 4;  // constexpr：初始化後不可修改，且必須在編譯期間就能確定值。
     ==================================================================*/
 
     /*==================================================================
@@ -438,12 +442,11 @@ int main(){
 
     /*==================================================================
     
-    emplace_back 比 push_back 快，
-    不是因為它不會動 vector 的 size，兩個都會讓 size() +　1。
-    核心是物件建立方式不同。
-
-    push_back 是建立好放進去
-    emplace_back 是讓 vector 自己建立
+    push_back(): Copy / Move	
+    emplace_back(): In-place construction
+    - 已經有物件：使用 push_back()
+    - 需要建立新物件：可以使用 emplace_back()
+    - 基本型別如 int、char：使用哪個都沒什麼差別。
 
     ==================================================================*/
         
@@ -533,7 +536,9 @@ int main(){
     ===================================================================*/
     void f2{
     
-    srand(time(0)); // 如果沒有這行的話每次執行程式的結果都會一樣
+    srand(time(0)); 
+    // 如果沒有這行的話每次執行程式的結果都會一樣
+    // time(0) 是目前時間，單位是秒，同一秒內的值都一樣。
     cout << v[rand() % v.size()] << endl;
     
     }    
@@ -555,11 +560,11 @@ int main(){
 
     =================================================================== */
     void f(){
-        找等於 target	[l, r]	l <= r	l = 0, r = n-1	l = mid+1 或 r = mid-1
-    找第一個 ≥ target	[l, r)	l < r	l = 0, r = n	v[mid] >= target 則 r = mid，否則 l = mid+1
-    找第一個 > target	[l, r)	l < r	l = 0, r = n	v[mid] > target 則 r = mid，否則 l = mid+1
-    找最後一個 ≤ target	[l, r)	l < r	l = 0, r = n	v[mid] <= target 則 l = mid+1，否則 r = mid
-    找最後一個 < target	[l, r)	l < r	l = 0, r = n	v[mid] < target 則 l = mid+1，否則 r = mid
+        找等於 target	[l, r]	l <= r	l = 0, r = n-1	l = mid+1 或 r = mid-1 
+    找第一個 ≥ target	[l, r)	l < r	l = 0, r = n	v[mid] >= target 則 r = mid，否則 l = mid+1 答案在 l
+    找第一個 > target	[l, r)	l < r	l = 0, r = n	v[mid] > target 則 r = mid，否則 l = mid+1 答案在 l
+    找最後一個 ≤ target	[l, r)	l < r	l = 0, r = n	v[mid] <= target 則 l = mid+1，否則 r = mid 答案在 l-1
+    找最後一個 < target	[l, r)	l < r	l = 0, r = n	v[mid] < target 則 l = mid+1，否則 r = mid 答案在 l-1
     }
     /* 找 key value */
     /* 找左邊界 */
@@ -679,7 +684,7 @@ int main(){
     void BigO(){
         大家都知道 set = O(log N)
         set 底層是用 紅黑樹
-        樹高是 N ，一直除以 2 所以是 log N
+        總體數量是 N ，一直除以 2 所以是 log N
         只有 traversal 是 O(N)
     }
 
@@ -759,16 +764,17 @@ int main(){
     v[0] = {3, 1, 3};
     v[1] = {1};
     v[2] = {11, 3};
-    v[3] = {
 
 
     /*
         Dynamic declare, value
     */
 
+    
     /*
         Sort 太難啦 還沒背起來 有記起來 我可以的 已經駕輕就熟 ez
     */
+
 
     /*
         print without knowing the size
@@ -787,6 +793,12 @@ int main(){
     /*
         Declare, value, find, length
     */
+   /*
+   搜尋目標	find()	逐一遍歷	建議
+Key	平均 O(1)	O(N)	find()
+Value	不支援	O(N)	逐一遍歷
+   */
+
     void f3(int x){ //🐈 🐈 🐈 🐈 🐈 🐈 
         unordered_map<int, char> dict;
         dict[0] = 'a';

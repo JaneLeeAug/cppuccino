@@ -102,9 +102,9 @@ int main(){
         🔹 三種常見用法比較：
         用法	                  功能	                          範例	                                    結果 (s = "Microsoft")
         s.erase(pos)	         刪除 單一位置 的字元	            s.erase(s.begin() + 3)	                 "Micosoft"
-        s.erase(first, last)	 刪除 區間 [first, last)	      s.erase(s.begin() + 3, s.begin() + 6)	   "Microft"
+        s.erase(first, last)	 刪除 區間 [first, last)	      s.erase(s.begin() + 3, s.begin() + 6)	    "Micoft"
         s.erase(pos, count)	     刪除 從索引 pos 起的 count 個字元	s.erase(3, 2)	                         "Microsoft" → "Micsoft"
-
+        
     =================================================================== */
 
 
